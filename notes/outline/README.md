@@ -6,8 +6,6 @@
 
 > 每天的实测结论、踩坑、block id，只能当天跑出来再填进对应的 `DayNN.md`。
 
-
-
 ## 第 4 周 · Day22-Day28（P1 地基：Python / Prompt / Function Calling）
 
 - [ ] **Day22** Token 与成本：会算钱才会做产品

@@ -360,3 +360,21 @@ class Ticket(BaseModel):
 ```
 
 > 记忆锚：**能解析不等于能用，能用不等于对——形状交给 schema，真假交给代码。**
+
+---
+
+## Day21 · 没记性（2026-11-28）
+
+1. 模型无记忆：第 5 轮能答对「我家猫叫豆沙」，不是它记住了，是代码把第 1~4 轮历史全量重发回去，它在那一大串里「看见」了豆沙。
+2. 关掉窗口重开就答不上，因为那个存历史的变量没了，第一句只发「我家猫叫什么」，历史是空的——它从头到尾没有「记」这个动作，只有「每次重发」。
+3. 实测证据：prompt tokens 随轮数涨（68→89），聊越久每轮越贵；`/reset` 清历史后它就「不知道」了。
+
+```python
+def chat(history, user_input):
+    history.append({"role": "user", "content": user_input})
+    reply = call_api(history)          # 每轮把整个 history 全量发回去
+    history.append({"role": "assistant", "content": reply})
+    return reply
+```
+
+> 记忆锚：**模型不记得，不是忘了——它从头到尾没记过，只是每次被喂回去。**
